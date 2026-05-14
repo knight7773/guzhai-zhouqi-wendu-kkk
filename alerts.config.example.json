@@ -1,0 +1,29 @@
+{
+  "recipients": ["your_email@example.com"],
+  "markets": ["acri", "ncri"],
+  "dedupe": true,
+  "subject_prefix": "市场温度提醒",
+  "rules": [
+    {
+      "id": "buy",
+      "label": "买入区间",
+      "message": "处于买入区间",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "sell",
+      "label": "卖出区间",
+      "message": "处于卖出区间",
+      "min": 80,
+      "max": 100
+    }
+  ],
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "use_tls": true,
+    "user": "your_email@example.com",
+    "from": "your_email@example.com"
+  }
+}

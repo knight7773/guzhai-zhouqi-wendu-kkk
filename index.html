@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>股债周期温度计</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <main class="app-shell" id="main-content">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Market Cycle Monitor</p>
+          <h1>股债周期温度计</h1>
+          <p class="lede">把中证全指、纳斯达克与关键风险指标统一折算到 0-100 温度区间，用同一把尺子观察低温入场、高温控仓和跨市场节奏。</p>
+        </div>
+        <div class="header-panel">
+          <div class="status-strip" aria-label="监控状态">
+            <span class="status-dot"></span>
+            <span id="data-status">读取数据</span>
+            <span>日频视图</span>
+          </div>
+          <nav class="market-tabs" aria-label="页面导航">
+            <a href="#cn-panel">A股 ACRI</a>
+            <a href="#us-panel">美股 NCRI</a>
+            <a href="#rules-panel">积分逻辑</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="周期概要">
+        <article class="summary-panel summary-panel--primary">
+          <div class="summary-top">
+            <span class="summary-label">A股 ACRI</span>
+            <span class="zone-badge" id="cn-current-zone">--</span>
+          </div>
+          <strong id="cn-current-score">--</strong>
+          <div class="summary-foot">
+            <span id="cn-current-change">--</span>
+            <span id="cn-current-action">--</span>
+          </div>
+          <div class="score-meter" aria-hidden="true"><span id="cn-score-meter"></span></div>
+        </article>
+        <article class="summary-panel summary-panel--primary">
+          <div class="summary-top">
+            <span class="summary-label">美股 NCRI</span>
+            <span class="zone-badge" id="us-current-zone">--</span>
+          </div>
+          <strong id="us-current-score">--</strong>
+          <div class="summary-foot">
+            <span id="us-current-change">--</span>
+            <span id="us-current-action">--</span>
+          </div>
+          <div class="score-meter" aria-hidden="true"><span id="us-score-meter"></span></div>
+        </article>
+        <article class="summary-panel summary-panel--quiet">
+          <div class="summary-top">
+            <span class="summary-label">入场观察</span>
+            <span class="mini-badge">低温</span>
+          </div>
+          <strong id="entry-count">--</strong>
+          <span>低温信号数量</span>
+          <p>统计 ACRI/NCRI 是否进入 25 分以下观察区。</p>
+        </article>
+        <article class="summary-panel summary-panel--quiet">
+          <div class="summary-top">
+            <span class="summary-label">离场观察</span>
+            <span class="mini-badge mini-badge--warm">高温</span>
+          </div>
+          <strong id="exit-count">--</strong>
+          <span>高温信号数量</span>
+          <p>统计 ACRI/NCRI 是否进入 75 分以上高温区。</p>
+        </article>
+      </section>
+
+      <section class="signal-panel" aria-label="当前市场信号">
+        <div>
+          <p class="eyebrow">Signal Brief</p>
+          <h2>当前市场信号</h2>
+        </div>
+        <p id="signal-brief">等待数据读取。</p>
+        <div class="signal-meta">
+          <span id="latest-range">--</span>
+          <span>0-100 温度刻度</span>
+        </div>
+      </section>
+
+      <section class="source-panel" aria-label="数据源说明">
+        <div>
+          <p class="eyebrow">Data Source</p>
+          <h2>当前数据源</h2>
+        </div>
+        <p id="source-brief">正在读取本地真实数据快照。</p>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="chart-panel" data-market="cn" id="cn-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">China A-share Cycle Risk Index</p>
+              <h2>A股 ACRI 积分</h2>
+              <p class="panel-copy">以中证全指替代万得全A，叠加沪深300、创业板指、科创50观察宽基与成长风格温度。</p>
+            </div>
+            <div class="score-pill" aria-label="A股当前积分">
+              <span id="cn-score-pill">--</span>
+              <small>ACRI</small>
+            </div>
+          </div>
+
+          <div class="panel-metrics" aria-label="A股当前读数">
+            <span>
+              <small>最新日频</small>
+              <strong id="cn-latest-date">--</strong>
+            </span>
+            <span>
+              <small>温度区间</small>
+              <strong id="cn-panel-zone">--</strong>
+            </span>
+            <span>
+              <small>动作提示</small>
+              <strong id="cn-panel-action">--</strong>
+            </span>
+          </div>
+
+          <div class="chart-toolbar">
+            <div class="time-range" id="cn-range-controls" aria-label="A股时间范围"></div>
+          </div>
+
+          <div class="chart-frame">
+            <span class="chart-y-label">风险温度</span>
+            <canvas id="cn-chart" width="1100" height="520" role="img" aria-label="A股 ACRI 与指数曲线图"></canvas>
+            <div class="chart-tooltip" id="cn-tooltip" role="status" aria-live="polite"></div>
+          </div>
+
+          <details class="series-drawer" open>
+            <summary>曲线显示</summary>
+            <div class="series-controls" id="cn-series-controls"></div>
+          </details>
+        </article>
+
+        <article class="chart-panel" data-market="us" id="us-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Nasdaq Cycle Risk Index</p>
+              <h2>美股 NCRI 积分</h2>
+              <p class="panel-copy">以纳斯达克为核心，联动标普500与比特币，观察风险资产共振与温度切换。</p>
+            </div>
+            <div class="score-pill" aria-label="美股当前积分">
+              <span id="us-score-pill">--</span>
+              <small>NCRI</small>
+            </div>
+          </div>
+
+          <div class="panel-metrics" aria-label="美股当前读数">
+            <span>
+              <small>最新日频</small>
+              <strong id="us-latest-date">--</strong>
+            </span>
+            <span>
+              <small>温度区间</small>
+              <strong id="us-panel-zone">--</strong>
+            </span>
+            <span>
+              <small>动作提示</small>
+              <strong id="us-panel-action">--</strong>
+            </span>
+          </div>
+
+          <div class="chart-toolbar">
+            <div class="time-range" id="us-range-controls" aria-label="美股时间范围"></div>
+          </div>
+
+          <div class="chart-frame">
+            <span class="chart-y-label">风险温度</span>
+            <canvas id="us-chart" width="1100" height="520" role="img" aria-label="美股 NCRI 与指数曲线图"></canvas>
+            <div class="chart-tooltip" id="us-tooltip" role="status" aria-live="polite"></div>
+          </div>
+
+          <details class="series-drawer" open>
+            <summary>曲线显示</summary>
+            <div class="series-controls" id="us-series-controls"></div>
+          </details>
+        </article>
+      </section>
+
+      <section class="rules-panel" aria-label="积分解释" id="rules-panel">
+        <div>
+          <p class="eyebrow">Score Framework</p>
+          <h2>积分逻辑</h2>
+          <p>ACRI 与 NCRI 都是 0-100 的周期温度。低分对应历史低温区，高分对应历史高温区。</p>
+        </div>
+        <div class="rule-grid">
+          <span><strong>0-20</strong><small>入场观察</small></span>
+          <span><strong>20-40</strong><small>低估分批</small></span>
+          <span><strong>40-60</strong><small>中性持有</small></span>
+          <span><strong>60-80</strong><small>控制新增</small></span>
+          <span><strong>80-100</strong><small>减仓观察</small></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
